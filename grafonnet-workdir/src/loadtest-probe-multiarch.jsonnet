@@ -13,7 +13,6 @@ local memberClusters = [
   'https://api.stone-prod-p02.hjvn.p1.openshiftapps.com:6443/',
   'https://api.stone-stage-p01.hpmt.p1.openshiftapps.com:6443/',
   'https://api.stone-stg-rh01.l2vh.p1.openshiftapps.com:6443/',
-  'https://c111-e.us-east.containers.cloud.ibm.com:32325/',
   'https://da837cbw0di4ab97asm0.vpe.private.us-east.containers.cloud.ibm.com:31533/',
   'https://dadgb8nw06g868q4631g.vpe.private.us-east.containers.cloud.ibm.com:30486/',
 ];

@@ -257,7 +257,7 @@
               "rawSql": "SELECT\n    $__timeGroupAlias(start, '1h'),\n    COUNT(*) AS \"failures\"\nFROM\n    data\nWHERE\n    horreum_testid = 372\n    AND rtrim(label_values->>'.metadata.env.MEMBER_CLUSTER', '/') = rtrim(${member_cluster}, '/')\n    AND $__timeFilter(start)\n    AND label_values->>'.results.measurements.KPI.mean' = '-1'\nGROUP BY 1\nORDER BY 1;\n"
             }
           ],
-          "title": "Runs count for ${member_cluster}",
+          "title": "Runs count for ${member_cluster:Text}",
           "type": "timeseries"
         }
       ],
@@ -316,7 +316,7 @@
               "rawSql": "SELECT\n    $__timeGroupAlias(start, '1h'),\n    COALESCE(\n        CASE\n            WHEN label_values ? '__results_errors_error_reasons_simple' AND label_values->>'__results_errors_error_reasons_simple' = '' THEN\n                'no error detected'\n            WHEN label_values ? '__results_errors_error_reasons_simple' THEN\n                regexp_replace(label_values->>'__results_errors_error_reasons_simple', '[0-9]+[[:space:]]?x ', '', 'g')\n            ELSE\n                NULL\n        END,\n        NULL) AS \"metric\",\n    COUNT(*) AS \"count\"\nFROM\n    data\nWHERE\n    horreum_testid = 372\n    AND rtrim(label_values->>'.metadata.env.MEMBER_CLUSTER', '/') = rtrim(${member_cluster}, '/')\n    AND label_values ? '__results_errors_error_reasons_simple'\n    AND label_values->>'__results_errors_error_reasons_simple' != ''\n    AND $__timeFilter(start)\nGROUP BY 1,2\nORDER BY 1;\n"
             }
           ],
-          "title": "Errors by reason for ${member_cluster}",
+          "title": "Errors by reason for ${member_cluster:Text}",
           "type": "timeseries"
         }
       ],
@@ -358,66 +358,61 @@
         "options": [
           {
             "selected": true,
-            "text": "https://api.kflux-fedora-01.84db.p1.openshiftapps.com:6443",
+            "text": "kflux-fedora-01",
             "value": "https://api.kflux-fedora-01.84db.p1.openshiftapps.com:6443"
           },
           {
             "selected": false,
-            "text": "https://api.kflux-ocp-p01.7ayg.p1.openshiftapps.com:6443",
+            "text": "kflux-ocp-p01",
             "value": "https://api.kflux-ocp-p01.7ayg.p1.openshiftapps.com:6443"
           },
           {
             "selected": false,
-            "text": "https://api.kflux-osp-p01.yt45.p1.openshiftapps.com:6443",
+            "text": "kflux-osp-p01",
             "value": "https://api.kflux-osp-p01.yt45.p1.openshiftapps.com:6443"
           },
           {
             "selected": false,
-            "text": "https://api.kflux-prd-rh02.0fk9.p1.openshiftapps.com:6443",
+            "text": "kflux-prd-rh02",
             "value": "https://api.kflux-prd-rh02.0fk9.p1.openshiftapps.com:6443"
           },
           {
             "selected": false,
-            "text": "https://api.kflux-prd-rh03.nnv1.p1.openshiftapps.com:6443",
+            "text": "kflux-prd-rh03",
             "value": "https://api.kflux-prd-rh03.nnv1.p1.openshiftapps.com:6443"
           },
           {
             "selected": false,
-            "text": "https://api.kflux-rhel-p01.fc38.p1.openshiftapps.com:6443",
+            "text": "kflux-rhel-p01",
             "value": "https://api.kflux-rhel-p01.fc38.p1.openshiftapps.com:6443"
           },
           {
             "selected": false,
-            "text": "https://api.stone-prd-rh01.pg1f.p1.openshiftapps.com:6443",
+            "text": "stone-prd-rh01",
             "value": "https://api.stone-prd-rh01.pg1f.p1.openshiftapps.com:6443"
           },
           {
             "selected": false,
-            "text": "https://api.stone-prod-p01.wcfb.p1.openshiftapps.com:6443",
+            "text": "stone-prod-p01",
             "value": "https://api.stone-prod-p01.wcfb.p1.openshiftapps.com:6443"
           },
           {
             "selected": false,
-            "text": "https://api.stone-prod-p02.hjvn.p1.openshiftapps.com:6443",
+            "text": "stone-prod-p02",
             "value": "https://api.stone-prod-p02.hjvn.p1.openshiftapps.com:6443"
           },
           {
             "selected": false,
-            "text": "https://api.stone-stage-p01.hpmt.p1.openshiftapps.com:6443",
+            "text": "stone-stage-p01",
             "value": "https://api.stone-stage-p01.hpmt.p1.openshiftapps.com:6443"
           },
           {
             "selected": false,
-            "text": "https://api.stone-stg-rh01.l2vh.p1.openshiftapps.com:6443",
+            "text": "stone-stg-rh01",
             "value": "https://api.stone-stg-rh01.l2vh.p1.openshiftapps.com:6443"
-          },
-          {
-            "selected": false,
-            "text": "https://c111-e.us-east.containers.cloud.ibm.com:32325",
-            "value": "https://c111-e.us-east.containers.cloud.ibm.com:32325"
           }
         ],
-        "query": "https://api.kflux-fedora-01.84db.p1.openshiftapps.com:6443 : https://api.kflux-fedora-01.84db.p1.openshiftapps.com:6443,https://api.kflux-ocp-p01.7ayg.p1.openshiftapps.com:6443 : https://api.kflux-ocp-p01.7ayg.p1.openshiftapps.com:6443,https://api.kflux-osp-p01.yt45.p1.openshiftapps.com:6443 : https://api.kflux-osp-p01.yt45.p1.openshiftapps.com:6443,https://api.kflux-prd-rh02.0fk9.p1.openshiftapps.com:6443 : https://api.kflux-prd-rh02.0fk9.p1.openshiftapps.com:6443,https://api.kflux-prd-rh03.nnv1.p1.openshiftapps.com:6443 : https://api.kflux-prd-rh03.nnv1.p1.openshiftapps.com:6443,https://api.kflux-rhel-p01.fc38.p1.openshiftapps.com:6443 : https://api.kflux-rhel-p01.fc38.p1.openshiftapps.com:6443,https://api.stone-prd-rh01.pg1f.p1.openshiftapps.com:6443 : https://api.stone-prd-rh01.pg1f.p1.openshiftapps.com:6443,https://api.stone-prod-p01.wcfb.p1.openshiftapps.com:6443 : https://api.stone-prod-p01.wcfb.p1.openshiftapps.com:6443,https://api.stone-prod-p02.hjvn.p1.openshiftapps.com:6443 : https://api.stone-prod-p02.hjvn.p1.openshiftapps.com:6443,https://api.stone-stage-p01.hpmt.p1.openshiftapps.com:6443 : https://api.stone-stage-p01.hpmt.p1.openshiftapps.com:6443,https://api.stone-stg-rh01.l2vh.p1.openshiftapps.com:6443 : https://api.stone-stg-rh01.l2vh.p1.openshiftapps.com:6443,https://c111-e.us-east.containers.cloud.ibm.com:32325 : https://c111-e.us-east.containers.cloud.ibm.com:32325",
+        "query": "kflux-fedora-01 : https://api.kflux-fedora-01.84db.p1.openshiftapps.com:6443,kflux-ocp-p01 : https://api.kflux-ocp-p01.7ayg.p1.openshiftapps.com:6443,kflux-osp-p01 : https://api.kflux-osp-p01.yt45.p1.openshiftapps.com:6443,kflux-prd-rh02 : https://api.kflux-prd-rh02.0fk9.p1.openshiftapps.com:6443,kflux-prd-rh03 : https://api.kflux-prd-rh03.nnv1.p1.openshiftapps.com:6443,kflux-rhel-p01 : https://api.kflux-rhel-p01.fc38.p1.openshiftapps.com:6443,stone-prd-rh01 : https://api.stone-prd-rh01.pg1f.p1.openshiftapps.com:6443,stone-prod-p01 : https://api.stone-prod-p01.wcfb.p1.openshiftapps.com:6443,stone-prod-p02 : https://api.stone-prod-p02.hjvn.p1.openshiftapps.com:6443,stone-stage-p01 : https://api.stone-stage-p01.hpmt.p1.openshiftapps.com:6443,stone-stg-rh01 : https://api.stone-stg-rh01.l2vh.p1.openshiftapps.com:6443",
         "type": "custom"
       }
     ]

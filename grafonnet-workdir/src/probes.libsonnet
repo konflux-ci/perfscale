@@ -28,11 +28,46 @@ local pieChart = grafonnet.panel.pieChart;
     + grafonnet.dashboard.variable.custom.generalOptions.withCurrent('grafana-postgresql-datasource'),
 
 
-  // Define "member_cluster" multi-select variable
+  // Cluster API server URL (no trailing slash) -> nickname shown in dashboard UI (KONFLUX-16965)
+  clusterNicknames:: {
+    'https://api.kflux-fedora-01.84db.p1.openshiftapps.com:6443': 'kflux-fedora-01',
+    'https://api.kflux-ocp-p01.7ayg.p1.openshiftapps.com:6443': 'kflux-ocp-p01',
+    'https://api.kflux-osp-p01.yt45.p1.openshiftapps.com:6443': 'kflux-osp-p01',
+    'https://api.kflux-prd-rh02.0fk9.p1.openshiftapps.com:6443': 'kflux-prd-rh02',
+    'https://api.kflux-prd-rh03.nnv1.p1.openshiftapps.com:6443': 'kflux-prd-rh03',
+    'https://api.kflux-rhel-p01.fc38.p1.openshiftapps.com:6443': 'kflux-rhel-p01',
+    'https://api.stone-prd-rh01.pg1f.p1.openshiftapps.com:6443': 'stone-prd-rh01',
+    'https://api.stone-prod-p01.wcfb.p1.openshiftapps.com:6443': 'stone-prod-p01',
+    'https://api.stone-prod-p02.hjvn.p1.openshiftapps.com:6443': 'stone-prod-p02',
+    'https://api.stone-stage-p01.hpmt.p1.openshiftapps.com:6443': 'stone-stage-p01',
+    'https://api.stone-stg-rh01.l2vh.p1.openshiftapps.com:6443': 'stone-stg-rh01',
+    'https://da837cbw0di4ab97asm0.vpe.private.us-east.containers.cloud.ibm.com:31533': 'kflux-lw-p01',
+    'https://dadgb8nw06g868q4631g.vpe.private.us-east.containers.cloud.ibm.com:30486': 'kflux-stg-p02',
+  },
+
+  // Normalize cluster URL: strip trailing '/' so it matches clusterNicknames keys
+  normalizeClusterUrl(url)::
+    if std.endsWith(url, '/') then std.slice(url, 0, std.length(url) - 1, 1) else url,
+
+  // Look up the nickname for a cluster URL, failing fast on unknown URLs
+  clusterNickname(url)::
+    local normalized = $.normalizeClusterUrl(url);
+    if std.objectHas($.clusterNicknames, normalized)
+    then $.clusterNicknames[normalized]
+    else error 'No nickname defined for member cluster URL: ' + normalized,
+
+  // Define "member_cluster" multi-select variable: dropdown and titles show
+  // cluster nicknames, SQL keeps matching raw API server URLs
   memberClusterVar(values)::
     grafonnet.dashboard.variable.custom.new(
       'member_cluster',
-      values=[if std.endsWith(v, '/') then std.slice(v, 0, std.length(v) - 1, 1) else v for v in values],
+      values=[
+        {
+          key: $.clusterNickname(v),
+          value: $.normalizeClusterUrl(v),
+        }
+        for v in values
+      ],
     )
     + grafonnet.dashboard.variable.custom.generalOptions.withLabel('Member cluster')
     + grafonnet.dashboard.variable.custom.generalOptions.withDescription(
@@ -151,7 +186,7 @@ local pieChart = grafonnet.panel.pieChart;
 
   durationsPanel(testId, fieldNames, fieldUnit, panelName='', extraFilters=[])::
     local title = if panelName == '' then std.join(',', fieldNames) else panelName;
-    timeSeries.new('${member_cluster} %s' % title)
+    timeSeries.new('${member_cluster:Text} %s' % title)
     + timeSeries.queryOptions.withDatasource(
       type='postgres',
       uid='${datasource}',
@@ -192,7 +227,7 @@ local pieChart = grafonnet.panel.pieChart;
 
 
   errorsTablePanel(testId, extraFilters=[])::
-    table.new('${member_cluster} Error reasons detail')
+    table.new('${member_cluster:Text} Error reasons detail')
     + table.queryOptions.withDatasource(
       type='postgres',
       uid='${datasource}',
@@ -211,7 +246,7 @@ local pieChart = grafonnet.panel.pieChart;
 
 
   errorsPiePanel(testId, extraFilters=[])::
-    pieChart.new('${member_cluster} Error reasons overall')
+    pieChart.new('${member_cluster:Text} Error reasons overall')
     + pieChart.queryOptions.withDatasource(
       type='postgres',
       uid='${datasource}',

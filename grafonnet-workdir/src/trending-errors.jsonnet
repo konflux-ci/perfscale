@@ -19,7 +19,6 @@ local memberClusters = [
   'https://api.stone-prod-p02.hjvn.p1.openshiftapps.com:6443/',
   'https://api.stone-stage-p01.hpmt.p1.openshiftapps.com:6443/',
   'https://api.stone-stg-rh01.l2vh.p1.openshiftapps.com:6443/',
-  'https://c111-e.us-east.containers.cloud.ibm.com:32325/',
 ];
 
 local query(sql, format='time_series') = {
@@ -235,7 +234,7 @@ dashboard.new('Trending errors')
   row.new('Runs count per cluster')
   + row.withCollapsed(true)
   + row.withPanels([
-    timeSeries.new('Runs count for ${member_cluster}')
+    timeSeries.new('Runs count for ${member_cluster:Text}')
     + timeSeries.queryOptions.withDatasource(type='postgres', uid='${datasource}')
     + timeSeries.queryOptions.withTargets(perClusterRunsQuery(testId))
     + timeSeries.panelOptions.withRepeat('member_cluster')
@@ -256,7 +255,7 @@ dashboard.new('Trending errors')
   row.new('Errors by reason per cluster')
   + row.withCollapsed(true)
   + row.withPanels([
-    timeSeries.new('Errors by reason for ${member_cluster}')
+    timeSeries.new('Errors by reason for ${member_cluster:Text}')
     + timeSeries.queryOptions.withDatasource(type='postgres', uid='${datasource}')
     + timeSeries.queryOptions.withTargets(perClusterErrorsByReasonQuery(testId))
     + timeSeries.panelOptions.withRepeat('member_cluster')

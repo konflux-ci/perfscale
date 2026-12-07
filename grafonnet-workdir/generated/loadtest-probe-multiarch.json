@@ -41,7 +41,7 @@
           "rawSql": "SELECT\n    EXTRACT(EPOCH FROM start) AS \"time\",\n    CASE\n        WHEN '${smoothing}' = '3 hours' THEN AVG((label_values->>'__results_measurements_KPI_mean')::DOUBLE PRECISION) OVER (ORDER BY start RANGE '3 hours' PRECEDING)\n        WHEN '${smoothing}' = '12 hours' THEN AVG((label_values->>'__results_measurements_KPI_mean')::DOUBLE PRECISION) OVER (ORDER BY start RANGE '12 hours' PRECEDING)\n        WHEN '${smoothing}' = '1 day' THEN AVG((label_values->>'__results_measurements_KPI_mean')::DOUBLE PRECISION) OVER (ORDER BY start RANGE '1 day' PRECEDING)\n        WHEN '${smoothing}' = '3 days' THEN AVG((label_values->>'__results_measurements_KPI_mean')::DOUBLE PRECISION) OVER (ORDER BY start RANGE '3 days' PRECEDING)\n        ELSE (label_values->>'__results_measurements_KPI_mean')::DOUBLE PRECISION\n    END AS \"value\",\n    '__results_measurements_KPI_mean' as \"metric\"\nFROM\n    data\nWHERE\n    horreum_testid = 372\n    AND rtrim(label_values->>'.metadata.env.MEMBER_CLUSTER', '/') = rtrim(${member_cluster}, '/')\n    AND $__timeFilter(start)\n    AND label_values->>'.parameters.options.ComponentRepoUrl' LIKE '%/nodejs-devfile-sample%' AND label_values->>'.results.measurements.KPI.mean' != '-1' AND (label_values->>'__parameters_options_PipelineRepoTemplatingSourceDir' = 'nodejs-devfile-sample-MultiArch/' OR label_values->>'__parameters_options_PipelineRepoTemplatingSourceDir' = 'nodejs-devfile-sample-MultiArch-only-ARM-and-AMD/')\nORDER BY\n    start;\n"
         }
       ],
-      "title": "${member_cluster} Mean duration",
+      "title": "${member_cluster:Text} Mean duration",
       "transformations": [],
       "type": "timeseries"
     },
@@ -155,7 +155,7 @@
           "rawSql": "SELECT\n    EXTRACT(EPOCH FROM start) AS \"time\",\n    label_values->>'__results_errors_error_reasons_simple' AS \"Error reasons\"\nFROM\n    data\nWHERE\n    horreum_testid = 372\n    AND rtrim(label_values->>'.metadata.env.MEMBER_CLUSTER', '/') = rtrim(${member_cluster}, '/')\n    AND $__timeFilter(start)\n    AND label_values->>'.parameters.options.ComponentRepoUrl' LIKE '%/nodejs-devfile-sample%' AND (label_values->>'__parameters_options_PipelineRepoTemplatingSourceDir' = 'nodejs-devfile-sample-MultiArch/' OR label_values->>'__parameters_options_PipelineRepoTemplatingSourceDir' = 'nodejs-devfile-sample-MultiArch-only-ARM-and-AMD/')\nORDER BY\n    start DESC;\n"
         }
       ],
-      "title": "${member_cluster} Error reasons detail",
+      "title": "${member_cluster:Text} Error reasons detail",
       "transformations": [],
       "type": "table"
     },
@@ -205,7 +205,7 @@
           "rawSql": "SELECT\n    COALESCE(\n        CASE\n            WHEN label_values ? '__results_errors_error_reasons_simple' THEN\n                regexp_replace(label_values->>'__results_errors_error_reasons_simple', '[0-9]+x ', '', 'g')\n            ELSE\n                NULL\n        END,\n        '') AS \"Error\",\n    COUNT(*) AS \"Count\"\nFROM\n    data\nWHERE\n    horreum_testid = 372\n    AND rtrim(label_values->>'.metadata.env.MEMBER_CLUSTER', '/') = rtrim(${member_cluster}, '/')\n    AND $__timeFilter(start)\n    AND label_values->>'.parameters.options.ComponentRepoUrl' LIKE '%/nodejs-devfile-sample%' AND (label_values->>'__parameters_options_PipelineRepoTemplatingSourceDir' = 'nodejs-devfile-sample-MultiArch/' OR label_values->>'__parameters_options_PipelineRepoTemplatingSourceDir' = 'nodejs-devfile-sample-MultiArch-only-ARM-and-AMD/')\nGROUP BY\n    \"Error\"\nORDER BY\n    \"Error\" ASC;\n"
         }
       ],
-      "title": "${member_cluster} Error reasons overall",
+      "title": "${member_cluster:Text} Error reasons overall",
       "transformations": [],
       "type": "piechart"
     },
@@ -345,7 +345,7 @@
           "rawSql": "SELECT\n    EXTRACT(EPOCH FROM start) AS \"time\",\n    CASE\n        WHEN '${smoothing}' = '3 hours' THEN AVG((label_values->>'__results_measurements_validateTestPipelineRunCreation_pass_duration_mean')::DOUBLE PRECISION) OVER (ORDER BY start RANGE '3 hours' PRECEDING)\n        WHEN '${smoothing}' = '12 hours' THEN AVG((label_values->>'__results_measurements_validateTestPipelineRunCreation_pass_duration_mean')::DOUBLE PRECISION) OVER (ORDER BY start RANGE '12 hours' PRECEDING)\n        WHEN '${smoothing}' = '1 day' THEN AVG((label_values->>'__results_measurements_validateTestPipelineRunCreation_pass_duration_mean')::DOUBLE PRECISION) OVER (ORDER BY start RANGE '1 day' PRECEDING)\n        WHEN '${smoothing}' = '3 days' THEN AVG((label_values->>'__results_measurements_validateTestPipelineRunCreation_pass_duration_mean')::DOUBLE PRECISION) OVER (ORDER BY start RANGE '3 days' PRECEDING)\n        ELSE (label_values->>'__results_measurements_validateTestPipelineRunCreation_pass_duration_mean')::DOUBLE PRECISION\n    END AS \"value\",\n    '__results_measurements_validateTestPipelineRunCreation_pass_duration_mean' as \"metric\"\nFROM\n    data\nWHERE\n    horreum_testid = 372\n    AND rtrim(label_values->>'.metadata.env.MEMBER_CLUSTER', '/') = rtrim(${member_cluster}, '/')\n    AND $__timeFilter(start)\n    AND label_values->>'.parameters.options.ComponentRepoUrl' LIKE '%/nodejs-devfile-sample%' AND label_values->>'.results.measurements.KPI.mean' != '-1' AND (label_values->>'__parameters_options_PipelineRepoTemplatingSourceDir' = 'nodejs-devfile-sample-MultiArch/' OR label_values->>'__parameters_options_PipelineRepoTemplatingSourceDir' = 'nodejs-devfile-sample-MultiArch-only-ARM-and-AMD/')\nORDER BY\n    start;\n"
         }
       ],
-      "title": "${member_cluster} Duration by test phase",
+      "title": "${member_cluster:Text} Duration by test phase",
       "transformations": [],
       "type": "timeseries"
     },
@@ -485,7 +485,7 @@
           "rawSql": "SELECT\n    EXTRACT(EPOCH FROM start) AS \"time\",\n    CASE\n        WHEN '${smoothing}' = '3 hours' THEN AVG((label_values->>'__results_measurements_validateTestPipelineRunCreation_error_rate')::DOUBLE PRECISION) OVER (ORDER BY start RANGE '3 hours' PRECEDING)\n        WHEN '${smoothing}' = '12 hours' THEN AVG((label_values->>'__results_measurements_validateTestPipelineRunCreation_error_rate')::DOUBLE PRECISION) OVER (ORDER BY start RANGE '12 hours' PRECEDING)\n        WHEN '${smoothing}' = '1 day' THEN AVG((label_values->>'__results_measurements_validateTestPipelineRunCreation_error_rate')::DOUBLE PRECISION) OVER (ORDER BY start RANGE '1 day' PRECEDING)\n        WHEN '${smoothing}' = '3 days' THEN AVG((label_values->>'__results_measurements_validateTestPipelineRunCreation_error_rate')::DOUBLE PRECISION) OVER (ORDER BY start RANGE '3 days' PRECEDING)\n        ELSE (label_values->>'__results_measurements_validateTestPipelineRunCreation_error_rate')::DOUBLE PRECISION\n    END AS \"value\",\n    '__results_measurements_validateTestPipelineRunCreation_error_rate' as \"metric\"\nFROM\n    data\nWHERE\n    horreum_testid = 372\n    AND rtrim(label_values->>'.metadata.env.MEMBER_CLUSTER', '/') = rtrim(${member_cluster}, '/')\n    AND $__timeFilter(start)\n    AND label_values->>'.parameters.options.ComponentRepoUrl' LIKE '%/nodejs-devfile-sample%' AND (label_values->>'__parameters_options_PipelineRepoTemplatingSourceDir' = 'nodejs-devfile-sample-MultiArch/' OR label_values->>'__parameters_options_PipelineRepoTemplatingSourceDir' = 'nodejs-devfile-sample-MultiArch-only-ARM-and-AMD/')\nORDER BY\n    start;\n"
         }
       ],
-      "title": "${member_cluster} Error rate by test phase",
+      "title": "${member_cluster:Text} Error rate by test phase",
       "transformations": [],
       "type": "timeseries"
     },
@@ -637,7 +637,7 @@
           "rawSql": "SELECT\n    EXTRACT(EPOCH FROM start) AS \"time\",\n    CASE\n        WHEN '${smoothing}' = '3 hours' THEN AVG((label_values->>'__results_durations_stats_taskruns__managed_verify_conforma_konflux_ta__passed_duration_mean')::DOUBLE PRECISION) OVER (ORDER BY start RANGE '3 hours' PRECEDING)\n        WHEN '${smoothing}' = '12 hours' THEN AVG((label_values->>'__results_durations_stats_taskruns__managed_verify_conforma_konflux_ta__passed_duration_mean')::DOUBLE PRECISION) OVER (ORDER BY start RANGE '12 hours' PRECEDING)\n        WHEN '${smoothing}' = '1 day' THEN AVG((label_values->>'__results_durations_stats_taskruns__managed_verify_conforma_konflux_ta__passed_duration_mean')::DOUBLE PRECISION) OVER (ORDER BY start RANGE '1 day' PRECEDING)\n        WHEN '${smoothing}' = '3 days' THEN AVG((label_values->>'__results_durations_stats_taskruns__managed_verify_conforma_konflux_ta__passed_duration_mean')::DOUBLE PRECISION) OVER (ORDER BY start RANGE '3 days' PRECEDING)\n        ELSE (label_values->>'__results_durations_stats_taskruns__managed_verify_conforma_konflux_ta__passed_duration_mean')::DOUBLE PRECISION\n    END AS \"value\",\n    '__results_durations_stats_taskruns__managed_verify_conforma_konflux_ta__passed_duration_mean' as \"metric\"\nFROM\n    data\nWHERE\n    horreum_testid = 372\n    AND rtrim(label_values->>'.metadata.env.MEMBER_CLUSTER', '/') = rtrim(${member_cluster}, '/')\n    AND $__timeFilter(start)\n    AND label_values->>'.parameters.options.ComponentRepoUrl' LIKE '%/nodejs-devfile-sample%' AND label_values->>'.results.measurements.KPI.mean' != '-1' AND (label_values->>'__parameters_options_PipelineRepoTemplatingSourceDir' = 'nodejs-devfile-sample-MultiArch/' OR label_values->>'__parameters_options_PipelineRepoTemplatingSourceDir' = 'nodejs-devfile-sample-MultiArch-only-ARM-and-AMD/')\nORDER BY\n    start;\n"
         }
       ],
-      "title": "${member_cluster} Overall duration by task run",
+      "title": "${member_cluster:Text} Overall duration by task run",
       "transformations": [],
       "type": "timeseries"
     },
@@ -789,7 +789,7 @@
           "rawSql": "SELECT\n    EXTRACT(EPOCH FROM start) AS \"time\",\n    CASE\n        WHEN '${smoothing}' = '3 hours' THEN AVG((label_values->>'__results_durations_stats_taskruns__managed_verify_conforma_konflux_ta__passed_running_mean')::DOUBLE PRECISION) OVER (ORDER BY start RANGE '3 hours' PRECEDING)\n        WHEN '${smoothing}' = '12 hours' THEN AVG((label_values->>'__results_durations_stats_taskruns__managed_verify_conforma_konflux_ta__passed_running_mean')::DOUBLE PRECISION) OVER (ORDER BY start RANGE '12 hours' PRECEDING)\n        WHEN '${smoothing}' = '1 day' THEN AVG((label_values->>'__results_durations_stats_taskruns__managed_verify_conforma_konflux_ta__passed_running_mean')::DOUBLE PRECISION) OVER (ORDER BY start RANGE '1 day' PRECEDING)\n        WHEN '${smoothing}' = '3 days' THEN AVG((label_values->>'__results_durations_stats_taskruns__managed_verify_conforma_konflux_ta__passed_running_mean')::DOUBLE PRECISION) OVER (ORDER BY start RANGE '3 days' PRECEDING)\n        ELSE (label_values->>'__results_durations_stats_taskruns__managed_verify_conforma_konflux_ta__passed_running_mean')::DOUBLE PRECISION\n    END AS \"value\",\n    '__results_durations_stats_taskruns__managed_verify_conforma_konflux_ta__passed_running_mean' as \"metric\"\nFROM\n    data\nWHERE\n    horreum_testid = 372\n    AND rtrim(label_values->>'.metadata.env.MEMBER_CLUSTER', '/') = rtrim(${member_cluster}, '/')\n    AND $__timeFilter(start)\n    AND label_values->>'.parameters.options.ComponentRepoUrl' LIKE '%/nodejs-devfile-sample%' AND label_values->>'.results.measurements.KPI.mean' != '-1' AND (label_values->>'__parameters_options_PipelineRepoTemplatingSourceDir' = 'nodejs-devfile-sample-MultiArch/' OR label_values->>'__parameters_options_PipelineRepoTemplatingSourceDir' = 'nodejs-devfile-sample-MultiArch-only-ARM-and-AMD/')\nORDER BY\n    start;\n"
         }
       ],
-      "title": "${member_cluster} Running duration by task run",
+      "title": "${member_cluster:Text} Running duration by task run",
       "transformations": [],
       "type": "timeseries"
     },
@@ -941,7 +941,7 @@
           "rawSql": "SELECT\n    EXTRACT(EPOCH FROM start) AS \"time\",\n    CASE\n        WHEN '${smoothing}' = '3 hours' THEN AVG((label_values->>'__results_durations_stats_taskruns__managed_verify_conforma_konflux_ta__passed_scheduled_mean')::DOUBLE PRECISION) OVER (ORDER BY start RANGE '3 hours' PRECEDING)\n        WHEN '${smoothing}' = '12 hours' THEN AVG((label_values->>'__results_durations_stats_taskruns__managed_verify_conforma_konflux_ta__passed_scheduled_mean')::DOUBLE PRECISION) OVER (ORDER BY start RANGE '12 hours' PRECEDING)\n        WHEN '${smoothing}' = '1 day' THEN AVG((label_values->>'__results_durations_stats_taskruns__managed_verify_conforma_konflux_ta__passed_scheduled_mean')::DOUBLE PRECISION) OVER (ORDER BY start RANGE '1 day' PRECEDING)\n        WHEN '${smoothing}' = '3 days' THEN AVG((label_values->>'__results_durations_stats_taskruns__managed_verify_conforma_konflux_ta__passed_scheduled_mean')::DOUBLE PRECISION) OVER (ORDER BY start RANGE '3 days' PRECEDING)\n        ELSE (label_values->>'__results_durations_stats_taskruns__managed_verify_conforma_konflux_ta__passed_scheduled_mean')::DOUBLE PRECISION\n    END AS \"value\",\n    '__results_durations_stats_taskruns__managed_verify_conforma_konflux_ta__passed_scheduled_mean' as \"metric\"\nFROM\n    data\nWHERE\n    horreum_testid = 372\n    AND rtrim(label_values->>'.metadata.env.MEMBER_CLUSTER', '/') = rtrim(${member_cluster}, '/')\n    AND $__timeFilter(start)\n    AND label_values->>'.parameters.options.ComponentRepoUrl' LIKE '%/nodejs-devfile-sample%' AND label_values->>'.results.measurements.KPI.mean' != '-1' AND (label_values->>'__parameters_options_PipelineRepoTemplatingSourceDir' = 'nodejs-devfile-sample-MultiArch/' OR label_values->>'__parameters_options_PipelineRepoTemplatingSourceDir' = 'nodejs-devfile-sample-MultiArch-only-ARM-and-AMD/')\nORDER BY\n    start;\n"
         }
       ],
-      "title": "${member_cluster} Scheduled duration by task run",
+      "title": "${member_cluster:Text} Scheduled duration by task run",
       "transformations": [],
       "type": "timeseries"
     },
@@ -1093,7 +1093,7 @@
           "rawSql": "SELECT\n    EXTRACT(EPOCH FROM start) AS \"time\",\n    CASE\n        WHEN '${smoothing}' = '3 hours' THEN AVG((label_values->>'__results_durations_stats_taskruns__managed_verify_conforma_konflux_ta__passed_idle_mean')::DOUBLE PRECISION) OVER (ORDER BY start RANGE '3 hours' PRECEDING)\n        WHEN '${smoothing}' = '12 hours' THEN AVG((label_values->>'__results_durations_stats_taskruns__managed_verify_conforma_konflux_ta__passed_idle_mean')::DOUBLE PRECISION) OVER (ORDER BY start RANGE '12 hours' PRECEDING)\n        WHEN '${smoothing}' = '1 day' THEN AVG((label_values->>'__results_durations_stats_taskruns__managed_verify_conforma_konflux_ta__passed_idle_mean')::DOUBLE PRECISION) OVER (ORDER BY start RANGE '1 day' PRECEDING)\n        WHEN '${smoothing}' = '3 days' THEN AVG((label_values->>'__results_durations_stats_taskruns__managed_verify_conforma_konflux_ta__passed_idle_mean')::DOUBLE PRECISION) OVER (ORDER BY start RANGE '3 days' PRECEDING)\n        ELSE (label_values->>'__results_durations_stats_taskruns__managed_verify_conforma_konflux_ta__passed_idle_mean')::DOUBLE PRECISION\n    END AS \"value\",\n    '__results_durations_stats_taskruns__managed_verify_conforma_konflux_ta__passed_idle_mean' as \"metric\"\nFROM\n    data\nWHERE\n    horreum_testid = 372\n    AND rtrim(label_values->>'.metadata.env.MEMBER_CLUSTER', '/') = rtrim(${member_cluster}, '/')\n    AND $__timeFilter(start)\n    AND label_values->>'.parameters.options.ComponentRepoUrl' LIKE '%/nodejs-devfile-sample%' AND label_values->>'.results.measurements.KPI.mean' != '-1' AND (label_values->>'__parameters_options_PipelineRepoTemplatingSourceDir' = 'nodejs-devfile-sample-MultiArch/' OR label_values->>'__parameters_options_PipelineRepoTemplatingSourceDir' = 'nodejs-devfile-sample-MultiArch-only-ARM-and-AMD/')\nORDER BY\n    start;\n"
         }
       ],
-      "title": "${member_cluster} Idle duration by task run",
+      "title": "${member_cluster:Text} Idle duration by task run",
       "transformations": [],
       "type": "timeseries"
     },
@@ -1245,7 +1245,7 @@
           "rawSql": "SELECT\n    EXTRACT(EPOCH FROM start) AS \"time\",\n    CASE\n        WHEN '${smoothing}' = '3 hours' THEN AVG((label_values->>'__results_durations_stats_taskruns__managed_verify_conforma_konflux_ta__passed_duration_samples')::DOUBLE PRECISION) OVER (ORDER BY start RANGE '3 hours' PRECEDING)\n        WHEN '${smoothing}' = '12 hours' THEN AVG((label_values->>'__results_durations_stats_taskruns__managed_verify_conforma_konflux_ta__passed_duration_samples')::DOUBLE PRECISION) OVER (ORDER BY start RANGE '12 hours' PRECEDING)\n        WHEN '${smoothing}' = '1 day' THEN AVG((label_values->>'__results_durations_stats_taskruns__managed_verify_conforma_konflux_ta__passed_duration_samples')::DOUBLE PRECISION) OVER (ORDER BY start RANGE '1 day' PRECEDING)\n        WHEN '${smoothing}' = '3 days' THEN AVG((label_values->>'__results_durations_stats_taskruns__managed_verify_conforma_konflux_ta__passed_duration_samples')::DOUBLE PRECISION) OVER (ORDER BY start RANGE '3 days' PRECEDING)\n        ELSE (label_values->>'__results_durations_stats_taskruns__managed_verify_conforma_konflux_ta__passed_duration_samples')::DOUBLE PRECISION\n    END AS \"value\",\n    '__results_durations_stats_taskruns__managed_verify_conforma_konflux_ta__passed_duration_samples' as \"metric\"\nFROM\n    data\nWHERE\n    horreum_testid = 372\n    AND rtrim(label_values->>'.metadata.env.MEMBER_CLUSTER', '/') = rtrim(${member_cluster}, '/')\n    AND $__timeFilter(start)\n    AND label_values->>'.parameters.options.ComponentRepoUrl' LIKE '%/nodejs-devfile-sample%' AND label_values->>'.results.measurements.KPI.mean' != '-1' AND (label_values->>'__parameters_options_PipelineRepoTemplatingSourceDir' = 'nodejs-devfile-sample-MultiArch/' OR label_values->>'__parameters_options_PipelineRepoTemplatingSourceDir' = 'nodejs-devfile-sample-MultiArch-only-ARM-and-AMD/')\nORDER BY\n    start;\n"
         }
       ],
-      "title": "${member_cluster} Count of task runs",
+      "title": "${member_cluster:Text} Count of task runs",
       "transformations": [],
       "type": "timeseries"
     },
@@ -1301,7 +1301,7 @@
           "rawSql": "SELECT\n    EXTRACT(EPOCH FROM start) AS \"time\",\n    CASE\n        WHEN '${smoothing}' = '3 hours' THEN AVG((label_values->>'__results_durations_stats_platformtaskruns__build_buildah_remote_oci_ta_linux_ppc64le__passed_duration_mean')::DOUBLE PRECISION) OVER (ORDER BY start RANGE '3 hours' PRECEDING)\n        WHEN '${smoothing}' = '12 hours' THEN AVG((label_values->>'__results_durations_stats_platformtaskruns__build_buildah_remote_oci_ta_linux_ppc64le__passed_duration_mean')::DOUBLE PRECISION) OVER (ORDER BY start RANGE '12 hours' PRECEDING)\n        WHEN '${smoothing}' = '1 day' THEN AVG((label_values->>'__results_durations_stats_platformtaskruns__build_buildah_remote_oci_ta_linux_ppc64le__passed_duration_mean')::DOUBLE PRECISION) OVER (ORDER BY start RANGE '1 day' PRECEDING)\n        WHEN '${smoothing}' = '3 days' THEN AVG((label_values->>'__results_durations_stats_platformtaskruns__build_buildah_remote_oci_ta_linux_ppc64le__passed_duration_mean')::DOUBLE PRECISION) OVER (ORDER BY start RANGE '3 days' PRECEDING)\n        ELSE (label_values->>'__results_durations_stats_platformtaskruns__build_buildah_remote_oci_ta_linux_ppc64le__passed_duration_mean')::DOUBLE PRECISION\n    END AS \"value\",\n    '__results_durations_stats_platformtaskruns__build_buildah_remote_oci_ta_linux_ppc64le__passed_duration_mean' as \"metric\"\nFROM\n    data\nWHERE\n    horreum_testid = 372\n    AND rtrim(label_values->>'.metadata.env.MEMBER_CLUSTER', '/') = rtrim(${member_cluster}, '/')\n    AND $__timeFilter(start)\n    AND label_values->>'.parameters.options.ComponentRepoUrl' LIKE '%/nodejs-devfile-sample%' AND label_values->>'.results.measurements.KPI.mean' != '-1' AND (label_values->>'__parameters_options_PipelineRepoTemplatingSourceDir' = 'nodejs-devfile-sample-MultiArch/' OR label_values->>'__parameters_options_PipelineRepoTemplatingSourceDir' = 'nodejs-devfile-sample-MultiArch-only-ARM-and-AMD/')\nORDER BY\n    start;\n"
         }
       ],
-      "title": "${member_cluster} Overall duration by platform task run",
+      "title": "${member_cluster:Text} Overall duration by platform task run",
       "transformations": [],
       "type": "timeseries"
     },
@@ -1357,7 +1357,7 @@
           "rawSql": "SELECT\n    EXTRACT(EPOCH FROM start) AS \"time\",\n    CASE\n        WHEN '${smoothing}' = '3 hours' THEN AVG((label_values->>'__results_durations_stats_platformtaskruns__build_buildah_remote_oci_ta_linux_ppc64le__passed_running_mean')::DOUBLE PRECISION) OVER (ORDER BY start RANGE '3 hours' PRECEDING)\n        WHEN '${smoothing}' = '12 hours' THEN AVG((label_values->>'__results_durations_stats_platformtaskruns__build_buildah_remote_oci_ta_linux_ppc64le__passed_running_mean')::DOUBLE PRECISION) OVER (ORDER BY start RANGE '12 hours' PRECEDING)\n        WHEN '${smoothing}' = '1 day' THEN AVG((label_values->>'__results_durations_stats_platformtaskruns__build_buildah_remote_oci_ta_linux_ppc64le__passed_running_mean')::DOUBLE PRECISION) OVER (ORDER BY start RANGE '1 day' PRECEDING)\n        WHEN '${smoothing}' = '3 days' THEN AVG((label_values->>'__results_durations_stats_platformtaskruns__build_buildah_remote_oci_ta_linux_ppc64le__passed_running_mean')::DOUBLE PRECISION) OVER (ORDER BY start RANGE '3 days' PRECEDING)\n        ELSE (label_values->>'__results_durations_stats_platformtaskruns__build_buildah_remote_oci_ta_linux_ppc64le__passed_running_mean')::DOUBLE PRECISION\n    END AS \"value\",\n    '__results_durations_stats_platformtaskruns__build_buildah_remote_oci_ta_linux_ppc64le__passed_running_mean' as \"metric\"\nFROM\n    data\nWHERE\n    horreum_testid = 372\n    AND rtrim(label_values->>'.metadata.env.MEMBER_CLUSTER', '/') = rtrim(${member_cluster}, '/')\n    AND $__timeFilter(start)\n    AND label_values->>'.parameters.options.ComponentRepoUrl' LIKE '%/nodejs-devfile-sample%' AND label_values->>'.results.measurements.KPI.mean' != '-1' AND (label_values->>'__parameters_options_PipelineRepoTemplatingSourceDir' = 'nodejs-devfile-sample-MultiArch/' OR label_values->>'__parameters_options_PipelineRepoTemplatingSourceDir' = 'nodejs-devfile-sample-MultiArch-only-ARM-and-AMD/')\nORDER BY\n    start;\n"
         }
       ],
-      "title": "${member_cluster} Running duration by platform task run",
+      "title": "${member_cluster:Text} Running duration by platform task run",
       "transformations": [],
       "type": "timeseries"
     },
@@ -1413,7 +1413,7 @@
           "rawSql": "SELECT\n    EXTRACT(EPOCH FROM start) AS \"time\",\n    CASE\n        WHEN '${smoothing}' = '3 hours' THEN AVG((label_values->>'__results_durations_stats_platformtaskruns__build_buildah_remote_oci_ta_linux_ppc64le__passed_scheduled_mean')::DOUBLE PRECISION) OVER (ORDER BY start RANGE '3 hours' PRECEDING)\n        WHEN '${smoothing}' = '12 hours' THEN AVG((label_values->>'__results_durations_stats_platformtaskruns__build_buildah_remote_oci_ta_linux_ppc64le__passed_scheduled_mean')::DOUBLE PRECISION) OVER (ORDER BY start RANGE '12 hours' PRECEDING)\n        WHEN '${smoothing}' = '1 day' THEN AVG((label_values->>'__results_durations_stats_platformtaskruns__build_buildah_remote_oci_ta_linux_ppc64le__passed_scheduled_mean')::DOUBLE PRECISION) OVER (ORDER BY start RANGE '1 day' PRECEDING)\n        WHEN '${smoothing}' = '3 days' THEN AVG((label_values->>'__results_durations_stats_platformtaskruns__build_buildah_remote_oci_ta_linux_ppc64le__passed_scheduled_mean')::DOUBLE PRECISION) OVER (ORDER BY start RANGE '3 days' PRECEDING)\n        ELSE (label_values->>'__results_durations_stats_platformtaskruns__build_buildah_remote_oci_ta_linux_ppc64le__passed_scheduled_mean')::DOUBLE PRECISION\n    END AS \"value\",\n    '__results_durations_stats_platformtaskruns__build_buildah_remote_oci_ta_linux_ppc64le__passed_scheduled_mean' as \"metric\"\nFROM\n    data\nWHERE\n    horreum_testid = 372\n    AND rtrim(label_values->>'.metadata.env.MEMBER_CLUSTER', '/') = rtrim(${member_cluster}, '/')\n    AND $__timeFilter(start)\n    AND label_values->>'.parameters.options.ComponentRepoUrl' LIKE '%/nodejs-devfile-sample%' AND label_values->>'.results.measurements.KPI.mean' != '-1' AND (label_values->>'__parameters_options_PipelineRepoTemplatingSourceDir' = 'nodejs-devfile-sample-MultiArch/' OR label_values->>'__parameters_options_PipelineRepoTemplatingSourceDir' = 'nodejs-devfile-sample-MultiArch-only-ARM-and-AMD/')\nORDER BY\n    start;\n"
         }
       ],
-      "title": "${member_cluster} Scheduled duration by platform task run",
+      "title": "${member_cluster:Text} Scheduled duration by platform task run",
       "transformations": [],
       "type": "timeseries"
     },
@@ -1469,7 +1469,7 @@
           "rawSql": "SELECT\n    EXTRACT(EPOCH FROM start) AS \"time\",\n    CASE\n        WHEN '${smoothing}' = '3 hours' THEN AVG((label_values->>'__results_durations_stats_platformtaskruns__build_buildah_remote_oci_ta_linux_ppc64le__passed_idle_mean')::DOUBLE PRECISION) OVER (ORDER BY start RANGE '3 hours' PRECEDING)\n        WHEN '${smoothing}' = '12 hours' THEN AVG((label_values->>'__results_durations_stats_platformtaskruns__build_buildah_remote_oci_ta_linux_ppc64le__passed_idle_mean')::DOUBLE PRECISION) OVER (ORDER BY start RANGE '12 hours' PRECEDING)\n        WHEN '${smoothing}' = '1 day' THEN AVG((label_values->>'__results_durations_stats_platformtaskruns__build_buildah_remote_oci_ta_linux_ppc64le__passed_idle_mean')::DOUBLE PRECISION) OVER (ORDER BY start RANGE '1 day' PRECEDING)\n        WHEN '${smoothing}' = '3 days' THEN AVG((label_values->>'__results_durations_stats_platformtaskruns__build_buildah_remote_oci_ta_linux_ppc64le__passed_idle_mean')::DOUBLE PRECISION) OVER (ORDER BY start RANGE '3 days' PRECEDING)\n        ELSE (label_values->>'__results_durations_stats_platformtaskruns__build_buildah_remote_oci_ta_linux_ppc64le__passed_idle_mean')::DOUBLE PRECISION\n    END AS \"value\",\n    '__results_durations_stats_platformtaskruns__build_buildah_remote_oci_ta_linux_ppc64le__passed_idle_mean' as \"metric\"\nFROM\n    data\nWHERE\n    horreum_testid = 372\n    AND rtrim(label_values->>'.metadata.env.MEMBER_CLUSTER', '/') = rtrim(${member_cluster}, '/')\n    AND $__timeFilter(start)\n    AND label_values->>'.parameters.options.ComponentRepoUrl' LIKE '%/nodejs-devfile-sample%' AND label_values->>'.results.measurements.KPI.mean' != '-1' AND (label_values->>'__parameters_options_PipelineRepoTemplatingSourceDir' = 'nodejs-devfile-sample-MultiArch/' OR label_values->>'__parameters_options_PipelineRepoTemplatingSourceDir' = 'nodejs-devfile-sample-MultiArch-only-ARM-and-AMD/')\nORDER BY\n    start;\n"
         }
       ],
-      "title": "${member_cluster} Idle duration by platform task run",
+      "title": "${member_cluster:Text} Idle duration by platform task run",
       "transformations": [],
       "type": "timeseries"
     },
@@ -1525,7 +1525,7 @@
           "rawSql": "SELECT\n    EXTRACT(EPOCH FROM start) AS \"time\",\n    CASE\n        WHEN '${smoothing}' = '3 hours' THEN AVG((label_values->>'__results_durations_stats_platformtaskruns__build_buildah_remote_oci_ta_linux_ppc64le__passed_duration_samples')::DOUBLE PRECISION) OVER (ORDER BY start RANGE '3 hours' PRECEDING)\n        WHEN '${smoothing}' = '12 hours' THEN AVG((label_values->>'__results_durations_stats_platformtaskruns__build_buildah_remote_oci_ta_linux_ppc64le__passed_duration_samples')::DOUBLE PRECISION) OVER (ORDER BY start RANGE '12 hours' PRECEDING)\n        WHEN '${smoothing}' = '1 day' THEN AVG((label_values->>'__results_durations_stats_platformtaskruns__build_buildah_remote_oci_ta_linux_ppc64le__passed_duration_samples')::DOUBLE PRECISION) OVER (ORDER BY start RANGE '1 day' PRECEDING)\n        WHEN '${smoothing}' = '3 days' THEN AVG((label_values->>'__results_durations_stats_platformtaskruns__build_buildah_remote_oci_ta_linux_ppc64le__passed_duration_samples')::DOUBLE PRECISION) OVER (ORDER BY start RANGE '3 days' PRECEDING)\n        ELSE (label_values->>'__results_durations_stats_platformtaskruns__build_buildah_remote_oci_ta_linux_ppc64le__passed_duration_samples')::DOUBLE PRECISION\n    END AS \"value\",\n    '__results_durations_stats_platformtaskruns__build_buildah_remote_oci_ta_linux_ppc64le__passed_duration_samples' as \"metric\"\nFROM\n    data\nWHERE\n    horreum_testid = 372\n    AND rtrim(label_values->>'.metadata.env.MEMBER_CLUSTER', '/') = rtrim(${member_cluster}, '/')\n    AND $__timeFilter(start)\n    AND label_values->>'.parameters.options.ComponentRepoUrl' LIKE '%/nodejs-devfile-sample%' AND label_values->>'.results.measurements.KPI.mean' != '-1' AND (label_values->>'__parameters_options_PipelineRepoTemplatingSourceDir' = 'nodejs-devfile-sample-MultiArch/' OR label_values->>'__parameters_options_PipelineRepoTemplatingSourceDir' = 'nodejs-devfile-sample-MultiArch-only-ARM-and-AMD/')\nORDER BY\n    start;\n"
         }
       ],
-      "title": "${member_cluster} Count of platform task runs",
+      "title": "${member_cluster:Text} Count of platform task runs",
       "transformations": [],
       "type": "timeseries"
     },
@@ -1689,7 +1689,7 @@
           "rawSql": "SELECT\n    EXTRACT(EPOCH FROM start) AS \"time\",\n    CASE\n        WHEN '${smoothing}' = '3 hours' THEN AVG((label_values->>'__measurements_taskruns__test_test_output__memory_mean')::DOUBLE PRECISION) OVER (ORDER BY start RANGE '3 hours' PRECEDING)\n        WHEN '${smoothing}' = '12 hours' THEN AVG((label_values->>'__measurements_taskruns__test_test_output__memory_mean')::DOUBLE PRECISION) OVER (ORDER BY start RANGE '12 hours' PRECEDING)\n        WHEN '${smoothing}' = '1 day' THEN AVG((label_values->>'__measurements_taskruns__test_test_output__memory_mean')::DOUBLE PRECISION) OVER (ORDER BY start RANGE '1 day' PRECEDING)\n        WHEN '${smoothing}' = '3 days' THEN AVG((label_values->>'__measurements_taskruns__test_test_output__memory_mean')::DOUBLE PRECISION) OVER (ORDER BY start RANGE '3 days' PRECEDING)\n        ELSE (label_values->>'__measurements_taskruns__test_test_output__memory_mean')::DOUBLE PRECISION\n    END AS \"value\",\n    '__measurements_taskruns__test_test_output__memory_mean' as \"metric\"\nFROM\n    data\nWHERE\n    horreum_testid = 372\n    AND rtrim(label_values->>'.metadata.env.MEMBER_CLUSTER', '/') = rtrim(${member_cluster}, '/')\n    AND $__timeFilter(start)\n    AND label_values->>'.parameters.options.ComponentRepoUrl' LIKE '%/nodejs-devfile-sample%' AND label_values->>'.results.measurements.KPI.mean' != '-1' AND (label_values->>'__parameters_options_PipelineRepoTemplatingSourceDir' = 'nodejs-devfile-sample-MultiArch/' OR label_values->>'__parameters_options_PipelineRepoTemplatingSourceDir' = 'nodejs-devfile-sample-MultiArch-only-ARM-and-AMD/')\nORDER BY\n    start;\n"
         }
       ],
-      "title": "${member_cluster} Task run memory",
+      "title": "${member_cluster:Text} Task run memory",
       "transformations": [],
       "type": "timeseries"
     },
@@ -1853,7 +1853,7 @@
           "rawSql": "SELECT\n    EXTRACT(EPOCH FROM start) AS \"time\",\n    CASE\n        WHEN '${smoothing}' = '3 hours' THEN AVG((label_values->>'__measurements_taskruns__test_test_output__cpu_mean')::DOUBLE PRECISION) OVER (ORDER BY start RANGE '3 hours' PRECEDING)\n        WHEN '${smoothing}' = '12 hours' THEN AVG((label_values->>'__measurements_taskruns__test_test_output__cpu_mean')::DOUBLE PRECISION) OVER (ORDER BY start RANGE '12 hours' PRECEDING)\n        WHEN '${smoothing}' = '1 day' THEN AVG((label_values->>'__measurements_taskruns__test_test_output__cpu_mean')::DOUBLE PRECISION) OVER (ORDER BY start RANGE '1 day' PRECEDING)\n        WHEN '${smoothing}' = '3 days' THEN AVG((label_values->>'__measurements_taskruns__test_test_output__cpu_mean')::DOUBLE PRECISION) OVER (ORDER BY start RANGE '3 days' PRECEDING)\n        ELSE (label_values->>'__measurements_taskruns__test_test_output__cpu_mean')::DOUBLE PRECISION\n    END AS \"value\",\n    '__measurements_taskruns__test_test_output__cpu_mean' as \"metric\"\nFROM\n    data\nWHERE\n    horreum_testid = 372\n    AND rtrim(label_values->>'.metadata.env.MEMBER_CLUSTER', '/') = rtrim(${member_cluster}, '/')\n    AND $__timeFilter(start)\n    AND label_values->>'.parameters.options.ComponentRepoUrl' LIKE '%/nodejs-devfile-sample%' AND label_values->>'.results.measurements.KPI.mean' != '-1' AND (label_values->>'__parameters_options_PipelineRepoTemplatingSourceDir' = 'nodejs-devfile-sample-MultiArch/' OR label_values->>'__parameters_options_PipelineRepoTemplatingSourceDir' = 'nodejs-devfile-sample-MultiArch-only-ARM-and-AMD/')\nORDER BY\n    start;\n"
         }
       ],
-      "title": "${member_cluster} Task run CPU",
+      "title": "${member_cluster:Text} Task run CPU",
       "transformations": [],
       "type": "timeseries"
     }
@@ -1892,76 +1892,71 @@
         "options": [
           {
             "selected": true,
-            "text": "https://api.kflux-fedora-01.84db.p1.openshiftapps.com:6443",
+            "text": "kflux-fedora-01",
             "value": "https://api.kflux-fedora-01.84db.p1.openshiftapps.com:6443"
           },
           {
             "selected": false,
-            "text": "https://api.kflux-ocp-p01.7ayg.p1.openshiftapps.com:6443",
+            "text": "kflux-ocp-p01",
             "value": "https://api.kflux-ocp-p01.7ayg.p1.openshiftapps.com:6443"
           },
           {
             "selected": false,
-            "text": "https://api.kflux-osp-p01.yt45.p1.openshiftapps.com:6443",
+            "text": "kflux-osp-p01",
             "value": "https://api.kflux-osp-p01.yt45.p1.openshiftapps.com:6443"
           },
           {
             "selected": false,
-            "text": "https://api.kflux-prd-rh02.0fk9.p1.openshiftapps.com:6443",
+            "text": "kflux-prd-rh02",
             "value": "https://api.kflux-prd-rh02.0fk9.p1.openshiftapps.com:6443"
           },
           {
             "selected": false,
-            "text": "https://api.kflux-prd-rh03.nnv1.p1.openshiftapps.com:6443",
+            "text": "kflux-prd-rh03",
             "value": "https://api.kflux-prd-rh03.nnv1.p1.openshiftapps.com:6443"
           },
           {
             "selected": false,
-            "text": "https://api.kflux-rhel-p01.fc38.p1.openshiftapps.com:6443",
+            "text": "kflux-rhel-p01",
             "value": "https://api.kflux-rhel-p01.fc38.p1.openshiftapps.com:6443"
           },
           {
             "selected": false,
-            "text": "https://api.stone-prd-rh01.pg1f.p1.openshiftapps.com:6443",
+            "text": "stone-prd-rh01",
             "value": "https://api.stone-prd-rh01.pg1f.p1.openshiftapps.com:6443"
           },
           {
             "selected": false,
-            "text": "https://api.stone-prod-p01.wcfb.p1.openshiftapps.com:6443",
+            "text": "stone-prod-p01",
             "value": "https://api.stone-prod-p01.wcfb.p1.openshiftapps.com:6443"
           },
           {
             "selected": false,
-            "text": "https://api.stone-prod-p02.hjvn.p1.openshiftapps.com:6443",
+            "text": "stone-prod-p02",
             "value": "https://api.stone-prod-p02.hjvn.p1.openshiftapps.com:6443"
           },
           {
             "selected": false,
-            "text": "https://api.stone-stage-p01.hpmt.p1.openshiftapps.com:6443",
+            "text": "stone-stage-p01",
             "value": "https://api.stone-stage-p01.hpmt.p1.openshiftapps.com:6443"
           },
           {
             "selected": false,
-            "text": "https://api.stone-stg-rh01.l2vh.p1.openshiftapps.com:6443",
+            "text": "stone-stg-rh01",
             "value": "https://api.stone-stg-rh01.l2vh.p1.openshiftapps.com:6443"
           },
           {
             "selected": false,
-            "text": "https://c111-e.us-east.containers.cloud.ibm.com:32325",
-            "value": "https://c111-e.us-east.containers.cloud.ibm.com:32325"
-          },
-          {
-            "selected": false,
-            "text": "https://da837cbw0di4ab97asm0.vpe.private.us-east.containers.cloud.ibm.com:31533",
+            "text": "kflux-lw-p01",
             "value": "https://da837cbw0di4ab97asm0.vpe.private.us-east.containers.cloud.ibm.com:31533"
           },
           {
             "selected": false,
-            "text": "https://dadgb8nw06g868q4631g.vpe.private.us-east.containers.cloud.ibm.com:30486",
+            "text": "kflux-stg-p02",
             "value": "https://dadgb8nw06g868q4631g.vpe.private.us-east.containers.cloud.ibm.com:30486"
           }
         ],
-        "query": "https://api.kflux-fedora-01.84db.p1.openshiftapps.com:6443 : https://api.kflux-fedora-01.84db.p1.openshiftapps.com:6443,https://api.kflux-ocp-p01.7ayg.p1.openshiftapps.com:6443 : https://api.kflux-ocp-p01.7ayg.p1.openshiftapps.com:6443,https://api.kflux-osp-p01.yt45.p1.openshiftapps.com:6443 : https://api.kflux-osp-p01.yt45.p1.openshiftapps.com:6443,https://api.kflux-prd-rh02.0fk9.p1.openshiftapps.com:6443 : https://api.kflux-prd-rh02.0fk9.p1.openshiftapps.com:6443,https://api.kflux-prd-rh03.nnv1.p1.openshiftapps.com:6443 : https://api.kflux-prd-rh03.nnv1.p1.openshiftapps.com:6443,https://api.kflux-rhel-p01.fc38.p1.openshiftapps.com:6443 : https://api.kflux-rhel-p01.fc38.p1.openshiftapps.com:6443,https://api.stone-prd-rh01.pg1f.p1.openshiftapps.com:6443 : https://api.stone-prd-rh01.pg1f.p1.openshiftapps.com:6443,https://api.stone-prod-p01.wcfb.p1.openshiftapps.com:6443 : https://api.stone-prod-p01.wcfb.p1.openshiftapps.com:6443,https://api.stone-prod-p02.hjvn.p1.openshiftapps.com:6443 : https://api.stone-prod-p02.hjvn.p1.openshiftapps.com:6443,https://api.stone-stage-p01.hpmt.p1.openshiftapps.com:6443 : https://api.stone-stage-p01.hpmt.p1.openshiftapps.com:6443,https://api.stone-stg-rh01.l2vh.p1.openshiftapps.com:6443 : https://api.stone-stg-rh01.l2vh.p1.openshiftapps.com:6443,https://c111-e.us-east.containers.cloud.ibm.com:32325 : https://c111-e.us-east.containers.cloud.ibm.com:32325,https://da837cbw0di4ab97asm0.vpe.private.us-east.containers.cloud.ibm.com:31533 : https://da837cbw0di4ab97asm0.vpe.private.us-east.containers.cloud.ibm.com:31533,https://dadgb8nw06g868q4631g.vpe.private.us-east.containers.cloud.ibm.com:30486 : https://dadgb8nw06g868q4631g.vpe.private.us-east.containers.cloud.ibm.com:30486",
+        "query": "kflux-fedora-01 : https://api.kflux-fedora-01.84db.p1.openshiftapps.com:6443,kflux-ocp-p01 : https://api.kflux-ocp-p01.7ayg.p1.openshiftapps.com:6443,kflux-osp-p01 : https://api.kflux-osp-p01.yt45.p1.openshiftapps.com:6443,kflux-prd-rh02 : https://api.kflux-prd-rh02.0fk9.p1.openshiftapps.com:6443,kflux-prd-rh03 : https://api.kflux-prd-rh03.nnv1.p1.openshiftapps.com:6443,kflux-rhel-p01 : https://api.kflux-rhel-p01.fc38.p1.openshiftapps.com:6443,stone-prd-rh01 : https://api.stone-prd-rh01.pg1f.p1.openshiftapps.com:6443,stone-prod-p01 : https://api.stone-prod-p01.wcfb.p1.openshiftapps.com:6443,stone-prod-p02 : https://api.stone-prod-p02.hjvn.p1.openshiftapps.com:6443,stone-stage-p01 : https://api.stone-stage-p01.hpmt.p1.openshiftapps.com:6443,stone-stg-rh01 : https://api.stone-stg-rh01.l2vh.p1.openshiftapps.com:6443,kflux-lw-p01 : https://da837cbw0di4ab97asm0.vpe.private.us-east.containers.cloud.ibm.com:31533,kflux-stg-p02 : https://dadgb8nw06g868q4631g.vpe.private.us-east.containers.cloud.ibm.com:30486",
         "type": "custom"
       },
       {
