@@ -129,7 +129,7 @@ local perClusterRunsQuery(testId) = [
         data
     WHERE
         horreum_testid = %g
-        AND rtrim(label_values->>'.metadata.env.MEMBER_CLUSTER', '/') = rtrim(${member_cluster}, '/')
+        AND rtrim(label_values->>'.metadata.env.MEMBER_CLUSTER', '/') = rtrim(${member_cluster:sqlstring}, '/')
         AND $__timeFilter(start)
         AND label_values->>'.results.measurements.KPI.mean' != '-1'
     GROUP BY 1
@@ -143,7 +143,7 @@ local perClusterRunsQuery(testId) = [
         data
     WHERE
         horreum_testid = %g
-        AND rtrim(label_values->>'.metadata.env.MEMBER_CLUSTER', '/') = rtrim(${member_cluster}, '/')
+        AND rtrim(label_values->>'.metadata.env.MEMBER_CLUSTER', '/') = rtrim(${member_cluster:sqlstring}, '/')
         AND $__timeFilter(start)
         AND label_values->>'.results.measurements.KPI.mean' = '-1'
     GROUP BY 1
@@ -170,7 +170,7 @@ local perClusterErrorsByReasonQuery(testId) = [
         data
     WHERE
         horreum_testid = %g
-        AND rtrim(label_values->>'.metadata.env.MEMBER_CLUSTER', '/') = rtrim(${member_cluster}, '/')
+        AND rtrim(label_values->>'.metadata.env.MEMBER_CLUSTER', '/') = rtrim(${member_cluster:sqlstring}, '/')
         AND label_values ? '__results_errors_error_reasons_simple'
         AND label_values->>'__results_errors_error_reasons_simple' != ''
         AND $__timeFilter(start)

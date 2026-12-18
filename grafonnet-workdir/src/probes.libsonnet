@@ -124,7 +124,7 @@ local pieChart = grafonnet.panel.pieChart;
           data
       WHERE
           horreum_testid = %g
-          AND rtrim(label_values->>'.metadata.env.MEMBER_CLUSTER', '/') = rtrim(${member_cluster}, '/')
+          AND rtrim(label_values->>'.metadata.env.MEMBER_CLUSTER', '/') = rtrim(${member_cluster:sqlstring}, '/')
           AND $__timeFilter(start)
           %s
       ORDER BY
@@ -149,7 +149,7 @@ local pieChart = grafonnet.panel.pieChart;
           data
       WHERE
           horreum_testid = %g
-          AND rtrim(label_values->>'.metadata.env.MEMBER_CLUSTER', '/') = rtrim(${member_cluster}, '/')
+          AND rtrim(label_values->>'.metadata.env.MEMBER_CLUSTER', '/') = rtrim(${member_cluster:sqlstring}, '/')
           AND $__timeFilter(start)
           %s
       ORDER BY
@@ -175,7 +175,7 @@ local pieChart = grafonnet.panel.pieChart;
           data
       WHERE
           horreum_testid = %g
-          AND rtrim(label_values->>'.metadata.env.MEMBER_CLUSTER', '/') = rtrim(${member_cluster}, '/')
+          AND rtrim(label_values->>'.metadata.env.MEMBER_CLUSTER', '/') = rtrim(${member_cluster:sqlstring}, '/')
           AND $__timeFilter(start)
           %s
       GROUP BY
