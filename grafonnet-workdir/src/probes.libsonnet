@@ -189,7 +189,7 @@ local pieChart = grafonnet.panel.pieChart;
 
   durationsPanel(testId, fieldNames, fieldUnit, panelName='', extraFilters=[])::
     local title = if panelName == '' then std.join(',', fieldNames) else panelName;
-    timeSeries.new('${member_cluster:Text} %s' % title)
+    timeSeries.new('${member_cluster:text} %s' % title)
     + timeSeries.queryOptions.withDatasource(
       type='postgres',
       uid='${datasource}',
@@ -208,7 +208,7 @@ local pieChart = grafonnet.panel.pieChart;
 
   errorsCountPanel(testId, fieldNames, panelName='', extraFilters=[])::
     local title = if panelName == '' then std.join(',', fieldNames) else panelName;
-    stat.new('${member_cluster} %s' % title)
+    stat.new('${member_cluster:text} %s' % title)
     + stat.queryOptions.withDatasource(
       type='postgres',
       uid='${datasource}',
@@ -230,7 +230,7 @@ local pieChart = grafonnet.panel.pieChart;
 
 
   errorsTablePanel(testId, extraFilters=[])::
-    table.new('${member_cluster:Text} Error reasons detail')
+    table.new('${member_cluster:text} Error reasons detail')
     + table.queryOptions.withDatasource(
       type='postgres',
       uid='${datasource}',
@@ -249,7 +249,7 @@ local pieChart = grafonnet.panel.pieChart;
 
 
   errorsPiePanel(testId, extraFilters=[])::
-    pieChart.new('${member_cluster:Text} Error reasons overall')
+    pieChart.new('${member_cluster:text} Error reasons overall')
     + pieChart.queryOptions.withDatasource(
       type='postgres',
       uid='${datasource}',
