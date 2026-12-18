@@ -52,6 +52,34 @@ Access to our Grafana organization is guarded by these LDAP groups (ask owners o
 - For admin access: <https://rover.redhat.com/groups/group/konflux-perfscale-grafanacorp-admins>
 - For user, read-only access: <https://rover.redhat.com/groups/group/konflux-perfscale-grafanacorp-users>
 
+### Deploying to grafana.corp.redhat.com
+
+After merging changes to `grafonnet-workdir/generated/`, push the dashboards with:
+
+    ./tools/push-dashboards-to-corp-grafana.sh [--debug] [dashboard.json ...]
+
+Without arguments it pushes every dashboard from `grafonnet-workdir/generated/`.
+
+grafana.corp.redhat.com sits behind Red Hat SSO (Apache `mod_auth_mellon`):
+requests without an SSO session are redirected to `auth.redhat.com` and never
+reach the Grafana API, so plain API tokens do not work. The script therefore
+authenticates with the session cookie of a logged-in browser:
+
+1. Log in to <https://grafana.corp.redhat.com> in your browser.
+2. Open the devtools (F12) -> Network tab -> any request -> Request Headers ->
+   copy the whole `Cookie:` header value.
+3. Store it (e.g. in `pass`) and run the script:
+
+       GRAFANA_CORP_COOKIE="$(pass show RedHat/grafana.corp-redhat-com-cookie | head -n1)" \
+           ./tools/push-dashboards-to-corp-grafana.sh
+
+The SSO session expires after a few hours - when the script reports a redirect
+to the Red Hat SSO login, log in again and update the stored cookie. Append
+`--debug` to print request/response details with the Cookie header masked.
+
+Grafana API tokens (service accounts) cannot be used: the SSO proxy in front of
+Grafana does not know them and redirects such requests to the login page.
+
 ## AI agent skills
 
 This repo uses the [`skills` CLI](https://github.com/mattpocock/skills) to manage reusable AI agent skills. Installed skills live in `.agents/skills/` with symlinks in `.claude/skills/`, and versions are tracked in `skills-lock.json`.
