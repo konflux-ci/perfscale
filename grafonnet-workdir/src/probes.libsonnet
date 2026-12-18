@@ -15,10 +15,13 @@ local pieChart = grafonnet.panel.pieChart;
 
 {
   // Define "datasource" variable
+  // Plugin ID (not the legacy "postgres" type) is required since Grafana 13:
+  // datasource variables match data sources by plugin ID
+  // (grafana-postgresql-datasource), and "postgres" is only an alias ID there.
   datasourceVar()::
     grafonnet.dashboard.variable.datasource.new(
       'datasource',
-      'postgres',
+      'grafana-postgresql-datasource',
     )
     + grafonnet.dashboard.variable.datasource.withRegex('.*grafana-postgresql-datasource.*')  // TODO
     + grafonnet.dashboard.variable.custom.generalOptions.withLabel('Datasource')
